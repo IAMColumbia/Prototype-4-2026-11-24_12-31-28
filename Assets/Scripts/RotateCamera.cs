@@ -2,15 +2,18 @@ using UnityEngine;
 
 public class RotateCamera : MonoBehaviour
 {
+    private InputSystem_Actions controls;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
-        
+        controls = new InputSystem_Actions();
     }
 
     // Update is called once per frame
-    void Update()
+    private void OnEnable()
     {
-        
+        controls.Player.Enable();
+        Debug.Log(controls.Player.Move);
     }
 }
