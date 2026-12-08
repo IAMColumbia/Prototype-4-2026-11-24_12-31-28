@@ -1,25 +1,26 @@
 using UnityEngine;
 
-public class RotateCamera : MonoBehaviour
+public class PlayerController : MonoBehaviour
 {
-    public float rotationSpeed = 150f;
+    public float playerSpeed = 150f;
     private InputSystem_Actions controls;
+    private Rigidbody playerRb;
 
     void Awake()
     {
         controls = new InputSystem_Actions();
+        playerRb = GetComponent<Rigidbody>();
     }
 
-    private void OnEnable()
+    void OnEnable()
     {
         controls.Player.Enable();
-        Debug.Log(controls.Player.Move);
     }
 
-    private void Update()
+    void Update()
     {
         Vector2 moveInput = controls.Player.Move.ReadValue<Vector2>();
         float forwardInput = moveInput.y;
-        transform.Rotate(Vector3.up, forwardInput * rotationSpeed * Time.deltaTime);
+        playerRb.AddForce(Vector3.forward * forwardInput * playerSpeed * Time.deltaTime);
     }
 }
